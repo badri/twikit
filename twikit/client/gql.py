@@ -156,7 +156,7 @@ class GQLClient:
         }
         if cursor is not None:
             variables['cursor'] = cursor
-        return await self.gql_get(Endpoint.SEARCH_TIMELINE, variables, FEATURES)
+        return await self.gql_post(Endpoint.SEARCH_TIMELINE, variables, FEATURES)
 
     async def similar_posts(self, tweet_id: str):
         variables = {'tweet_id': tweet_id}
@@ -273,7 +273,11 @@ class GQLClient:
         if cursor is not None:
             variables['cursor'] = cursor
         params = {
-            'fieldToggles': {'withAuxiliaryUserLabels': False}
+            'fieldToggles': {
+                'withAuxiliaryUserLabels': False,
+                'withArticleRichContentState': True,
+                'withArticlePlainText': True,
+            }
         }
         return await self.gql_get(Endpoint.TWEET_DETAIL, variables, FEATURES, extra_params=params)
 
